@@ -57,7 +57,6 @@ agent-skills/               the repo
 ├─ CLAUDE.md                loads AGENTS.md for Claude Code
 ├─ ISSUE_TRACKING.md        rules: issues, labels, sprints
 ├─ COMMIT.md                rules: branches, commits, PRs, versioning, release
-├─ DESIGN.md                rules: design file and design stories (no screens here)
 ├─ DOCUMENTATION.md         rules: which doc holds what
 ├─ .gitignore               ignores .temp/
 ├─ .temp/                   drafts of epics, stories, issues (never committed)

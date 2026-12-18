@@ -9,7 +9,7 @@ GitHub Issues only, no GitHub Projects.
 - **Drafts:** written in `.temp/` first, never committed.
 
 ## Labels and priority
-- **Labels:** status `in progress` / `blocked`; type `story` / `bug` / `chore` / `design`. Created by `scripts/labels.sh`.
+- **Labels:** status `in progress` / `blocked`; type `story` / `bug` / `chore`. Created by `scripts/labels.sh`.
 - **Priority:** GitHub's Priority field (Urgent / High / Medium / Low) on every epic and story.
 
 ## Sprints
