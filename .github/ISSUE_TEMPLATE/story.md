@@ -11,4 +11,3 @@ labels: story
 ## Acceptance criteria
 - [ ] <observable result>
 
-Design: #<design issue, if any>

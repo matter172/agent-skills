@@ -2,7 +2,7 @@
 
 For any AI agent working in this repo (Claude Code, Codex, Cursor, Copilot...).
 These rules win over any skill, plugin or default habit.
-Full rules are in the repo root: `ISSUE_TRACKING.md`, `COMMIT.md`, `DESIGN.md`, `DOCUMENTATION.md`.
+Full rules are in the repo root: `ISSUE_TRACKING.md`, `COMMIT.md`, `DOCUMENTATION.md`.
 
 ## Before you start
 - Work only on an open GitHub issue. No issue, no code: draft one in `.temp/` and ask.
@@ -28,11 +28,11 @@ Full rules are in the repo root: `ISSUE_TRACKING.md`, `COMMIT.md`, `DESIGN.md`, 
 - GitHub Issues only, no GitHub Projects.
 - Epics: UPPERCASE title, label `epic`; stories attach as sub-issues.
 - Stories: lowercase user-story title ("as a <user>, i can ..."), with an Acceptance criteria checklist.
-- Labels: `in progress`, `blocked`, `story`, `bug`, `chore`, `design`. No version labels.
+- Labels: `in progress`, `blocked`, `story`, `bug`, `chore`. No version labels.
 - Draft in `.temp/` first. Create, edit or close issues on GitHub only when asked.
 
 ## Never commit
-- `.temp/` drafts, design PNGs, secrets or `.env` files.
+- `.temp/` drafts, secrets or `.env` files.
 
 ## Skills
 Not installed by this repo (no `.claude/settings.json`); use them if you have them installed. These rules still win.
