@@ -1,0 +1,23 @@
+---
+name: setup
+description: Explore a repo or folder and write system instructions (SI) for an agent that will work on it. Use when the user runs /agent:setup [path], or asks to read a project and write or update an agent's system instructions for it.
+---
+
+# /agent:setup
+
+`/agent:setup [path] [role]` reads a repo or folder (default: the current one) and writes the system instructions an agent needs to work on it (default role: project manager). Read-only on the project: the only file it writes is the SI draft.
+
+## Steps
+
+1. **Explore, top down:** README, AGENTS.md / CLAUDE.md, other rule files (`*.md` at the root, `docs/`), `.github/` (templates, workflows), manifests (`package.json`, `pyproject.toml`, `*.csproj`, `.claude-plugin/`...), the folder tree (depth 3, skip `node_modules`, `.git`, build output), and `git log --oneline -20` / `git status`. Skim code only to confirm the stack.
+2. **Note facts, not guesses:** what it is, stack, layout, how to build/test/release, rules already written down, current state (branch, commits, open work, leftovers like template placeholders). Anything unclear goes into "Open questions", not into the SI as fact.
+3. **Write the SI** to `.temp/agent-si.md` in the explored folder (or the path given), never over an existing file without asking. Sections, short bullets, under about 5 KB:
+   - `# <Name> — <role> for <project>`: one-paragraph who and what, working folder
+   - `## Source of truth`: which files are the rules; "when this note and the files disagree, the files win"
+   - `## Project shape`: stack, layout, commands
+   - `## State (<today's date>)`: where things stand, what is unfinished
+   - `## Your job`: what the agent does for this role
+   - `## How you work`: the user's language, units, preferences if known
+   - `## Ask the person first before`: anything outward-facing or hard to undo (pushing, publishing, creating issues, deleting, spending money, writing outside the folder)
+   - `## Open questions`: what the files did not answer
+4. **Reply** in a few lines: where the SI was written, what it is based on, the open questions. Never apply it to an agent's settings yourself; the person does that.

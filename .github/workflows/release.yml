@@ -1,0 +1,25 @@
+# Versioning and release, driven by Conventional Commits (see COMMIT.md).
+# On each push to main, release-please keeps one "release PR" open with the next version and CHANGELOG.md.
+# Manifest mode: one package per plugins/<name>/, see release-please-config.json.
+# Merging a release PR tags <plugin>-vX.Y.Z, bumps that plugin's plugin.json and creates the GitHub Release.
+# Repo setting needed: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+name: Release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - uses: googleapis/release-please-action@v4
+        id: release
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
