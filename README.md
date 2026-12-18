@@ -38,7 +38,7 @@ Uses the latest tag of [`matter172/project-template`](https://github.com/matter1
 
 ## Planned stack
 - **Plugins:** Claude Code plugins (`SKILL.md`); this repo is their marketplace (`.claude-plugin/marketplace.json`)
-- **Scripts:** Python 3, standard library only
+- **Scripts:** Python 3.11+, standard library only (`tomllib` reads TOML)
 - **Data (discord):** `gh` CLI for issues, PRs and milestones; Discord webhook for posting
 - **Dev tools:** ruff (lint + format), mypy (typecheck). No automated tests: skills are checked by hand in a real project
 - **Hosting:** none; installed from this GitHub repo
@@ -74,41 +74,6 @@ agent-skills/               the repo
 ```
 
 ## Status
-2026-12-19: repo created from the project template as `discord-gh-skill`, then widened to `agent-skills` so more plugins can live here; `discord` is the first. The working skill was copied as-is into `plugins/discord/skills/summary/` (`SKILL.md`, `post.py`; `users.json` git-ignored); the original stays in `~/.claude/skills/discord`. Stories turn it into the plugin (`plugin.json`, `/discord:setup`, `summary.py`). GitHub repo `matter172/agent-skills` created (public, empty, nothing pushed).
+2026-12-19: repo created from the project template (v0.1.0) as `discord-gh-skill`, then widened to `agent-skills` so more plugins can live here. The working discord skill was copied into `plugins/discord/skills/summary/` (`SKILL.md`, `post.py`; `users.json` git-ignored); the original stays in `~/.claude/skills/discord`. First commit pushed; labels, `Sprint 1` (19 to 27 Dec) and epics MARKETPLACE (#1), DISCORD (#2), AGENT (#3), PROJECT (#4) with their stories are on GitHub. Design rules removed: no screens here.
 
-**Next step:** first commit and push (needs your OK), labels and Sprint 1, then draft epics and stories in `.temp/`.
-
----
-
-## Using this template
-<Delete this section once the project is set up.>
-
-A reusable setup taken from Repcarry. Works for any project with a client (or yourself as client), one repo and a release. The template is the repo's starting structure.
-
-### Apply it (about 1 hour)
-1. Either press **Use this template** on GitHub (fresh history), or copy this folder (hidden files too), rename it, `git init` and push it as a new repo. First commit: `chore: add project template`. Set **Template** to the template tag used.
-2. Fill in this README. Replace every `<...>`.
-3. `bash scripts/labels.sh` (needs `gh auth login`).
-4. Create milestones `Sprint 1`, `Sprint 2`, ... (1 week each, Monday start).
-5. Turn the client's feature list into epics and stories: draft in `.temp/`, then create on GitHub. Attach stories to their epic as sub-issues.
-6. Agents (optional): install the ponytail and mattpocock/skills plugins yourself, then run `/setup-matt-pocock-skills` once (answers: GitHub Issues, the labels in `scripts/labels.sh`, docs in the repo root). Review ponytail's hooks before trusting them.
-7. Set up releases: fill in `.github/workflows/release.yml` (release type) and turn on Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
-
-### What changes per project
-| Part | Fixed | Changes |
-|---|---|---|
-| Tracking | GitHub Issues, epics, sub-issues, weekly milestones | Epic areas |
-| Git | Branch per issue, Conventional Commits, PR with `Closes #N` | Commit scopes |
-| Design | One file, one page per stage | Tool (Lunacy, Figma) |
-| Release | SemVer from commits, release PR, tag `v*` | Release type, store or host |
-
-### Changelog
-- 2026-12-19: one repo per project: the template is the repo itself. `repo/` flattened into the root; planning folder and nested repos dropped.
-- 2026-12-19: stories with a screen run their E2E flow locally with automated screen recording; the recording is attached to the PR.
-- 2026-12-19: `AGENTS.md`, `CLAUDE.md` and `.claude/settings.json` added to `repo/`; repos use the ponytail and mattpocock/skills plugins.
-- 2026-12-19: testing rules moved out of `COMMIT.md` into `TESTING.md`, with test levels, tools and commands.
-- 2026-12-19: `v1`/`v2` labels removed; versions come from Conventional Commits via release-please (`release.yml`).
-- 2026-12-19: retros and `docs/` removed.
-- 2026-12-19: phases and `docs/plan.md` removed; work runs as agile 1-week sprints.
-- 2026-12-19: `HOW-TO-USE.md` merged into this README.
-- 2026-12-19: workflow rules moved out of `docs/plan.md` into rule files at the root: `ISSUE_TRACKING.md`, `COMMIT.md`, `DESIGN.md`, `DOCUMENTATION.md`.
+**Next step:** Sprint 1: marketplace and `plugin.json` files (#7), then `/discord:setup` (#10) and `/discord:summary` as a plugin command (#11).
