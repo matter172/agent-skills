@@ -15,7 +15,7 @@ Template: `matter172/project-template` (Stencil's repo). Latest = highest `vX.Y.
    - What does it do, in one or two lines? Who is it for, and what does it replace?
    - Type: portfolio, client or product? Who is the client and first user?
    - Main features for the MVP; what comes later?
-   - Has screens? (decides design stories and E2E recording)
+   - Has screens? (decides design stories)
    - Stack preferences or limits (language, database, hosting, budget)?
    - **Always ask, every time, no defaults:** GitHub owner, repo name, public or private, and the local folder to create it in. Different users and project types differ (portfolio vs client work); never assume.
    Repeat with follow-ups until every README `<...>` can be filled. Then show a short summary of the idea and get a yes.
