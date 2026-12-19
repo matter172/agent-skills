@@ -22,7 +22,7 @@ Full rules are in the repo root: `ISSUE_TRACKING.md`, `COMMIT.md`, `DOCUMENTATIO
 
 ## Pull requests
 - One PR per branch, using the PR template, with `Closes #N`.
-- Never merge, approve or release. A person reviews and merges by hand.
+- Merge a PR only when the person specifically asks for it in that request. Never approve or release.
 
 ## Issues
 - GitHub Issues only, no GitHub Projects.

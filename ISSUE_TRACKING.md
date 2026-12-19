@@ -16,4 +16,4 @@ GitHub Issues only, no GitHub Projects.
 - **Backlog:** open stories with no milestone, ordered by Priority. Versions are not labels: a release holds whatever is merged when it's cut (see [COMMIT.md](COMMIT.md)).
 - **Sprints:** 1-week milestones (`Sprint 1`, `Sprint 2`, ...), Monday start.
 - **Done:** PR merged and issue closed.
-- **End of sprint:** demo to the client, file feedback as new issues.
+- **End of sprint:** try it yourself in a real project, file feedback as new issues.
