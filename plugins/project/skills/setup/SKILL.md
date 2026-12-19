@@ -7,7 +7,7 @@ description: Set up a new project from the latest project template (matter172/pr
 
 `/project:setup [name] [idea]` creates a project from the **latest** template. A general idea of the project is required first, so the README (and later the bot's SI from `/agent:setup`) is right.
 
-Template: `matter172/project-template` (Stencil's repo). Latest = highest `vX.Y.Z` tag from `git ls-remote --tags --sort=-v:refname https://github.com/matter172/project-template.git`; never an older tag, never a local copy.
+Template: `matter172/project-template` (Stencil's repo). Latest = highest `vX.Y.Z` tag from `git ls-remote --tags --refs --sort=-v:refname https://github.com/matter172/project-template.git`; never an older tag, never a local copy.
 
 ## Steps
 
@@ -23,6 +23,6 @@ Template: `matter172/project-template` (Stencil's repo). Latest = highest `vX.Y.
 3. **Ask before creating anything outward-facing:** show the repo name, visibility and folder, and wait for a yes. Ask which way, both work:
    - **GitHub template:** `gh repo create <owner>/<name> --template matter172/project-template --<public|private> --clone` in the chosen folder. This copies the template's default branch; if it is ahead of the latest tag, replace the files with the tag's (`git archive` from a temp clone) and say so.
    - **Copy:** shallow-clone the tag (`git clone --depth 1 --branch <tag>`) to a temp folder, copy its files (hidden ones too, not `.git`) into the chosen folder, `git init`, then `gh repo create <owner>/<name> --<public|private> --source . --remote origin` (no push).
-4. **Fill the README:** every `<...>` from the answers; set **Template** to the tag; Status = today, Next step = draft epics and stories. Leave "Using this template" in place (it is the setup checklist); it is deleted once labels and the first sprint milestone exist.
-5. **Leave the rest to the checklist:** do not run `scripts/labels.sh`, create milestones or issues, or commit, unless the user says so in this run.
-6. **Reply** in a few lines: repo link and folder, template tag, what was filled, what is left (labels, milestones, epics, first commit, then deleting "Using this template"). Next step: run `/agent:setup` in the new folder to write the SI for the bot that will run it (separate plugin, separate step).
+4. **Fill the README:** every `<...>` from the answers (name, pitch, layout folders). Leave `template` in `project.yml` as it came: it records the tag the project started from. Leave `SETUP.md` in place (it is the setup checklist); it is deleted once every box is ticked.
+5. **Leave the rest to `SETUP.md`:** do not fill `project.yml`, run `scripts/labels.sh`, create milestones or issues, or commit, unless the user says so in this run.
+6. **Reply** in a few lines: repo link and folder, template tag, what was filled, what is left (the rest of `SETUP.md`: `project.yml`, labels, milestones, epics, first commit, then deleting `SETUP.md`). Next step: run `/agent:setup` in the new folder to write the SI for the bot that will run it (separate plugin, separate step).
