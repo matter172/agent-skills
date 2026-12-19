@@ -1,7 +1,7 @@
 # Setup choices for this project, filled in once (see SETUP.md in project-template).
 # scripts/check-setup.sh checks every value.
 
-template: v0.6.1                    # project-template version this repo is on; change only when bringing in a template update
+template: v0.7.0                    # project-template version this repo is on; change only when bringing in a template update
 
 release:
   branches: single                  # BRANCH.md

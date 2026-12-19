@@ -49,7 +49,7 @@ agent-skills/               the repo
 ├─ .gitattributes           keeps shell scripts LF
 ├─ .temp/                   drafts of epics, stories, issues (never committed)
 ├─ .claude-plugin/          marketplace.json: lists every plugin
-├─ .github/                 issue templates, PR template, release
+├─ .github/                 issue templates, PR template, release, close epics
 ├─ release-please-config.json  one release package per plugin (tags `<plugin>-vX.Y.Z`)
 ├─ scripts/labels.sh        creates the label set
 ├─ scripts/check-setup.sh   checks setup is complete (run locally)
