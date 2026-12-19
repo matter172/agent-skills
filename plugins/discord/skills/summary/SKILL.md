@@ -5,7 +5,7 @@ description: Post a GitHub issue, PR or milestone to Discord as one summary embe
 
 # /discord:summary
 
-`/discord:summary <github issue, PR or milestone URL> [optional note]` posts to the Discord webhook, after the person approves the list of messages in chat. With `preview` in the arguments, show the list and stop.
+`/discord:summary <github issue, PR or milestone URL> [optional note]` posts to the Discord webhook, after the person approves the list of messages in chat. With `preview` in the arguments, show the list and stop. With `edit <message id>`, update that earlier summary instead of posting a new one.
 
 Script: `python "${CLAUDE_PLUGIN_ROOT}/skills/summary/post.py" <payload> [--dry-run] [--edit <message id>]`.
 
@@ -17,7 +17,8 @@ Script: `python "${CLAUDE_PLUGIN_ROOT}/skills/summary/post.py" <payload> [--dry-
 4. A question message pings only the people whose answer it needs, mapped in the project's `.claude/discord.toml`. Only mapped people are pinged; anyone not in the map (people, organisations, bots) shows as their GitHub name with no ping.
 5. Every embed is highlighted with its type and link and colour-coded: set `"kind"` (ISSUE green, PR blue, MILESTONE amber, QUESTION pink).
 6. Nothing is posted until the person says OK to the list in chat.
-7. Never print, log or echo the webhook URL. `post.py` reads it only from the `DISCORD_WEBHOOK_URL` environment variable.
+7. **Edit or repost:** edit the earlier summary when the same issue, PR or milestone changed (title, body, labels, state) and the old post should stay current. Repost when the person asks for a fresh post, or when the earlier message ID is unknown. Never edit to deliver new questions: Discord does not notify on edits, so question messages that need a ping are always new posts.
+8. Never print, log or echo the webhook URL. `post.py` reads it only from the `DISCORD_WEBHOOK_URL` environment variable.
 
 ## Steps
 
@@ -31,4 +32,5 @@ Script: `python "${CLAUDE_PLUGIN_ROOT}/skills/summary/post.py" <payload> [--dry-
 8. **Save payloads** in the system temp folder (`python -c "import tempfile; print(tempfile.gettempdir())"`) as `discord-<repo>-<n>-<k>.json`, never inside the project. Run each with `--dry-run` to check it builds.
 9. **List every message in chat**, in posting order: number, title, who is pinged (logins, or "no ping"), and the full text. Then ask for OK. With `preview`: stop here and say where the files are.
 10. **Post after OK only:** summary first, then questions in order, without `--dry-run`. If the person changes something, update the payloads and show the changed messages again. Delete the payload files after posting.
-11. **Reply** in one or two lines: messages posted (or the exact error), how many questions, who was pinged, any login missing from `.claude/discord.toml`.
+11. **Edit** (`edit <message id>`): build only the summary payload, show the new text in chat as in step 9 and wait for OK, then run `post.py <payload> --edit <message id>`. The ID comes from an earlier reply (step 12) or from Discord (Developer Mode on, right-click the message > Copy Message ID); the message must have been posted by the same webhook. New unanswered questions still go out as new question messages, after their own OK.
+12. **Reply** in one or two lines: messages posted or edited, with each message ID `post.py` printed (for a later edit) (or the exact error), how many questions, who was pinged, any login missing from `.claude/discord.toml`.
