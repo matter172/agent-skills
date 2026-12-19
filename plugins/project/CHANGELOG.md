@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.1](https://github.com/matter172/agent-skills/compare/project-v1.0.0...project-v1.0.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **project:** guess the closest template tag for a legacy project ([#51](https://github.com/matter172/agent-skills/issues/51)) ([a0fcdd9](https://github.com/matter172/agent-skills/commit/a0fcdd9823449b28a78da5cc3384f687ca8aef7d)), closes [#40](https://github.com/matter172/agent-skills/issues/40)
+* **project:** list only plain tag names in /project:update ([#49](https://github.com/matter172/agent-skills/issues/49)) ([1ae0233](https://github.com/matter172/agent-skills/commit/1ae023328b178cee4152325f36798732d4096afd)), closes [#41](https://github.com/matter172/agent-skills/issues/41)
+* **project:** skip format placeholders in /project:check leftovers ([#52](https://github.com/matter172/agent-skills/issues/52)) ([1df2845](https://github.com/matter172/agent-skills/commit/1df2845c046d610c3bfb107526f7ebf3cd9ab127)), closes [#42](https://github.com/matter172/agent-skills/issues/42)
+
 ## 1.0.0 (2026-12-19)
 
 
