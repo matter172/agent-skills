@@ -11,7 +11,7 @@
 
 ## Pull requests
 - One per branch, with `Closes #N`.
-- Reviewed and approved by hand before merge.
+- Reviewed by hand before merge. Agents merge only when the person specifically asks in that request; never approve or release.
 - Done = merged and issue closed.
 
 ## Versioning
