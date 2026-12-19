@@ -1,0 +1,26 @@
+{
+  "name": "matter172",
+  "owner": {
+    "name": "matter172"
+  },
+  "metadata": {
+    "description": "Claude Code plugins for Discord summaries, agent instructions and project setup."
+  },
+  "plugins": [
+    {
+      "name": "discord",
+      "source": "./plugins/discord",
+      "description": "Post GitHub issues, PRs and milestones to Discord with one grouped ping per person."
+    },
+    {
+      "name": "agent",
+      "source": "./plugins/agent",
+      "description": "Explore a folder and write system instructions any agent can use."
+    },
+    {
+      "name": "project",
+      "source": "./plugins/project",
+      "description": "Start, update and check projects from the project template."
+    }
+  ]
+}

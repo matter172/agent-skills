@@ -11,9 +11,9 @@
 ## Plugins
 | Plugin | Commands | Status |
 |---|---|---|
-| `discord` | `/discord:setup`, `/discord:summary` | Planned (first plugin) |
-| `agent` | `/agent:setup` | Skill written, not yet a plugin |
-| `project` | `/project:setup`, `/project:update`, `/project:check` | Skills written, not yet a plugin |
+| `discord` | `/discord:setup`, `/discord:summary` | Installable; commands in progress (#10, #11) |
+| `agent` | `/agent:setup` | Installable |
+| `project` | `/project:setup`, `/project:update`, `/project:check` | Installable |
 
 ### discord: GitHub issues and PRs to Discord
 For a small team that tracks work on GitHub but talks on Discord. Replaces pasting issue links and chasing people for answers by hand. `/discord:summary <url>` posts one summary of an issue, PR or milestone, then pings each person once with only the questions they still need to answer.
@@ -46,8 +46,9 @@ Uses the latest tag of [`matter172/project-template`](https://github.com/matter1
 ## Install
 ```
 /plugin marketplace add matter172/agent-skills
-/plugin install discord@agent-skills
+/plugin install discord@matter172
 ```
+The marketplace is named `matter172` (Claude Code reserves `agent-skills`). Install each plugin you want: `discord`, `agent`, `project`.
 
 ## Layout
 ```
@@ -60,20 +61,22 @@ agent-skills/               the repo
 ├─ DOCUMENTATION.md         rules: which doc holds what
 ├─ .gitignore               ignores .temp/
 ├─ .temp/                   drafts of epics, stories, issues (never committed)
-├─ .claude-plugin/          marketplace.json: lists every plugin (planned)
+├─ .claude-plugin/          marketplace.json: lists every plugin
 ├─ .github/                 issue templates, PR template, release
 ├─ release-please-config.json  one release package per plugin (tags `<plugin>-vX.Y.Z`)
 ├─ scripts/labels.sh        creates the label set
 └─ plugins/
-   ├─ discord/              skill copied in (skills/summary/); plugin files still planned
+   ├─ discord/              plugin; summary skill still pre-plugin (#11)
    │  ├─ .claude-plugin/plugin.json
    │  ├─ skills/setup/      SKILL.md: /discord:setup
    │  └─ skills/summary/    SKILL.md and post.py: /discord:summary
-   ├─ agent/                skills/setup/: /agent:setup (plugin.json still planned)
-   └─ project/              skills/setup/, update/, check/: /project:setup, :update, :check (plugin.json still planned)
+   ├─ agent/                skills/setup/: /agent:setup
+   └─ project/              skills/setup/, update/, check/: /project:setup, :update, :check
 ```
 
 ## Status
 2026-12-19: repo created from the project template (v0.1.0) as `discord-gh-skill`, then widened to `agent-skills` so more plugins can live here. The working discord skill was copied into `plugins/discord/skills/summary/` (`SKILL.md`, `post.py`; `users.json` git-ignored); the original stays in `~/.claude/skills/discord`. First commit pushed; labels, `Sprint 1` (19 to 27 Dec) and epics MARKETPLACE (#1), DISCORD (#2), AGENT (#3), PROJECT (#4) with their stories are on GitHub. Design rules removed: no screens here.
 
-**Next step:** Sprint 1: marketplace and `plugin.json` files (#7), then `/discord:setup` (#10) and `/discord:summary` as a plugin command (#11).
+Marketplace and `plugin.json` files added (#7): all three plugins install as `<plugin>@matter172`.
+
+**Next step:** Sprint 1: `/discord:setup` (#10) and `/discord:summary` as a plugin command (#11).

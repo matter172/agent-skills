@@ -1,0 +1,9 @@
+{
+  "name": "agent",
+  "description": "Explore a folder and write system instructions any agent can use.",
+  "version": "1.0.0",
+  "author": {
+    "name": "matter172"
+  },
+  "repository": "https://github.com/matter172/agent-skills"
+}

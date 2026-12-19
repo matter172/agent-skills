@@ -1,0 +1,9 @@
+{
+  "name": "project",
+  "description": "Start, update and check projects from the project template.",
+  "version": "1.0.0",
+  "author": {
+    "name": "matter172"
+  },
+  "repository": "https://github.com/matter172/agent-skills"
+}
