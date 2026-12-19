@@ -1,6 +1,7 @@
 ---
 name: Bug
 about: Something that doesn't work as expected.
+type: Bug
 labels: bug
 ---
 
