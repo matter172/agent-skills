@@ -2,6 +2,7 @@
 name: Epic
 about: A feature area. Stories attach as sub-issues.
 title: "<AREA>"
+type: Feature
 labels: epic
 ---
 
