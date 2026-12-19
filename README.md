@@ -13,7 +13,7 @@ Features: [FEATURES.md](FEATURES.md). Stack: [STACK.md](STACK.md).
 |---|---|---|
 | `discord` | `/discord:setup`, `/discord:summary` | Installable |
 | `agent` | `/agent:setup` | Installable |
-| `project` | `/project:setup`, `/project:update`, `/project:check` | Installable |
+| `project` | `/project:setup`, `/project:update`, `/project:check`, `/project:summary` | Installable |
 
 ### discord: GitHub issues and PRs to Discord
 For a small team that tracks work on GitHub but talks on Discord. Replaces pasting issue links and chasing people for answers by hand. `/discord:summary <url>` posts one summary of an issue, PR or milestone, then pings each person once with only the questions they still need to answer. Run `/discord:setup` once per project first.
@@ -22,7 +22,7 @@ For a small team that tracks work on GitHub but talks on Discord. Replaces pasti
 `/agent:setup [path] [role]` explores a repo or folder and writes system instructions for an agent working on it to `.temp/agent-si.md`. It changes nothing else.
 
 ### project: start and update projects from the template
-Uses the latest tag of [`matter172/project-template`](https://github.com/matter172/project-template): `/project:setup` starts a project from it, `/project:update` brings a project up to it, `/project:check` lists what's still open.
+Uses the latest tag of [`matter172/project-template`](https://github.com/matter172/project-template): `/project:setup` starts a project from it, `/project:update` brings a project up to it, `/project:check` lists what's still open, `/project:summary` lists open epics and their issues per sprint.
 
 ## Install
 ```
@@ -59,5 +59,5 @@ agent-skills/               the repo
    │  ├─ skills/setup/      SKILL.md: /discord:setup (writes .claude/discord.toml)
    │  └─ skills/summary/    SKILL.md and post.py: /discord:summary
    ├─ agent/                skills/setup/: /agent:setup
-   └─ project/              skills/setup/, update/, check/: /project:setup, :update, :check
+   └─ project/              skills/setup/, update/, check/, summary/: /project:setup, :update, :check, :summary
 ```

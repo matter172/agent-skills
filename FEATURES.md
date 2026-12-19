@@ -15,5 +15,6 @@ What the plugins do now: only features that are implemented or being implemented
 | `/project:setup [name] [idea]`: asks questions until the idea is clear, then creates the repo from the latest [`matter172/project-template`](https://github.com/matter172/project-template) tag and fills the README; always asks owner, repo name, visibility and folder | done | [#4](https://github.com/matter172/agent-skills/issues/4) |
 | `/project:update [path]`: compares the project with the latest template, writes a change list to `.temp/template-update.md`, and changes nothing until approved; then applies it on a new branch, keeping the project's own content | done | [#4](https://github.com/matter172/agent-skills/issues/4) |
 | `/project:check`: explores the local repo and lists the open questions you must answer, with a recommended answer each; read-only | done | [#4](https://github.com/matter172/agent-skills/issues/4) |
+| `/project:summary`: lists open epics and their open stories, bugs and tasks per sprint, with links to everything; read-only | done | [#4](https://github.com/matter172/agent-skills/issues/4) |
 
 Add a row when a story starts (`in progress`); set it to `done` when the PR merges. A feature dropped from the plugins is removed.
