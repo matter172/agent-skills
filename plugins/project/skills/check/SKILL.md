@@ -12,7 +12,7 @@ description: Explore the current local repo and list the open or standing questi
 1. **Explore the local repo:** README (Status, Next step, Planned/Later items, placeholders), rule files (AGENTS.md, CLAUDE.md, other root `*.md`), `.temp/` drafts and reviews, `.github/` (templates, workflows), plugin or source folders, manifests, `.gitignore`, and `git status` / `git log`.
 2. **Find what is open:**
    - Questions already written down and not answered (e.g. "Questions for the person", "Open questions" in `.temp/` or docs).
-   - Template leftovers: `<...>` placeholders (outside issue/PR templates), sections marked "delete once set up", missing fields such as **Template**.
+   - Template leftovers: `<...>` placeholders (outside issue/PR templates; skip ones inside code blocks, format examples or naming patterns such as `Done: <what was finished>` or `<type>/<issue#>-<slug>`: those are meant to stay), sections marked "delete once set up", missing fields such as **Template**.
    - Contradictions: files or folders a doc names that do not exist, or docs that disagree with each other or with the code.
    - Undecided items: "planned", "later", "TBD", "TODO" with no decision; config still on template defaults (e.g. release type).
    - Next step blocked on the person: approvals pending (repo creation, first commit, labels), uncommitted work.
