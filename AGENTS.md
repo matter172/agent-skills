@@ -2,19 +2,22 @@
 
 For any AI agent working in this repo (Claude Code, Codex, Cursor, Copilot...).
 These rules win over any skill, plugin or default habit.
-Full rules are in the repo root: `ISSUE_TRACKING.md`, `COMMIT.md`, `DOCUMENTATION.md`.
+Full rules are in the repo root: `ISSUE_TRACKING.md`, `BRANCH.md`, `COMMIT.md`, `DOCUMENTATION.md`.
 
 ## Before you start
+- Never edit `template` in `project.yml` or `TEMPLATE_VERSION.md` except when bringing in a template update.
 - Work only on an open GitHub issue. No issue, no code: draft one in `.temp/` and ask.
 - Read the issue's Acceptance criteria checklist. That is the scope; nothing more.
 - Write the smallest change that meets them.
+- Keep `FEATURES.md` (implemented or in progress only) and `STACK.md` (in use only) current in the same PR. Planned work stays in issues.
 
 ## Branches and commits
 - Never push to `main`. One branch per issue: `type/N-short-name` (`feat/12-log-a-set`).
+- The project's branches and tagging are in `project.yml` (rules in `BRANCH.md`, `COMMIT.md`). Work lands only in `main`. Merged branches are deleted.
 - Conventional Commits: `type(scope): summary`, with `Refs #N` in the body.
 - Atomic commits: one working change each.
 - `fix:` = patch, `feat:` = minor, `feat!:` / `BREAKING CHANGE:` = major. Pick the type honestly; it sets the version.
-- Never edit the version or `CHANGELOG.md` by hand.
+- Never edit the version or `CHANGELOG.md` by hand. Tags are per plugin (`<plugin>-vX.Y.Z`, manifest mode in `COMMIT.md`): keep each commit to one plugin.
 
 ## Checking
 - No automated tests: skills are checked by running them by hand in a real project. Say in the PR what you ran and what happened.

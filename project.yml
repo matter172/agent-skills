@@ -1,0 +1,11 @@
+# Setup choices for this project, filled in once (see SETUP.md in project-template).
+# scripts/check-setup.sh checks every value.
+
+template: v0.6.1                    # project-template version this repo is on; change only when bringing in a template update
+
+release:
+  branches: single                  # BRANCH.md
+  tags: manifest                    # COMMIT.md: one tag per plugin, <plugin>-vX.Y.Z
+  type: manifest                    # release-please-config.json, .release-please-manifest.json
+
+design_tool: none                   # no screens in this repo

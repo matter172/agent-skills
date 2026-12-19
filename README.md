@@ -4,9 +4,9 @@
 
 **Pitch:** One repo and one marketplace for the small tools I build for coding agents. Each plugin lives in its own folder under `plugins/`, has its own version, and is switched on per project, so you take only the ones you want.
 
-**Type:** portfolio (own tools, Claude Code plugins). Client and first user: me.
+Setup choices (template version, branches, tags, release type): [project.yml](project.yml).
 
-**Template:** v0.2.2
+Features: [FEATURES.md](FEATURES.md). Stack: [STACK.md](STACK.md).
 
 ## Plugins
 | Plugin | Commands | Status |
@@ -16,33 +16,13 @@
 | `project` | `/project:setup`, `/project:update`, `/project:check` | Installable |
 
 ### discord: GitHub issues and PRs to Discord
-For a small team that tracks work on GitHub but talks on Discord. Replaces pasting issue links and chasing people for answers by hand. `/discord:summary <url>` posts one summary of an issue, PR or milestone, then pings each person once with only the questions they still need to answer.
-
-Planned features (full list: epic [#2](https://github.com/matter172/agent-skills/issues/2)):
-- `/discord:setup`: required once per project; writes `.claude/discord.toml` (GitHub login → Discord user ID) and adds it to the project's root `.gitignore`; writes a committed sample `.claude/discord.example.toml` for teammates to copy; checks that `DISCORD_WEBHOOK_URL` is set
-- `/discord:summary <issue, PR or milestone URL> [note]`: one summary embed, no ping; refuses to run until setup is done
-- Unanswered questions from the body and comments, grouped per person, one ping each
-- Colour-coded embeds by kind: issue green, PR blue, milestone amber, question pink
-- `preview` mode: show the payloads without posting
-- Webhook read from the `DISCORD_WEBHOOK_URL` environment variable (required), never printed or committed
-- `edit <message id>`: update an earlier summary instead of reposting
-- Later: support for other agents (Codex)
+For a small team that tracks work on GitHub but talks on Discord. Replaces pasting issue links and chasing people for answers by hand. `/discord:summary <url>` posts one summary of an issue, PR or milestone, then pings each person once with only the questions they still need to answer. Run `/discord:setup` once per project first.
 
 ### agent: system instructions from a repo
-`/agent:setup [path] [role]` explores a repo or folder (README, rule files, `.github/`, manifests, tree, git state) and writes system instructions for an agent working on it to `.temp/agent-si.md`: source of truth, project shape, state, job, how to work, what to ask first, open questions. It changes nothing else.
+`/agent:setup [path] [role]` explores a repo or folder and writes system instructions for an agent working on it to `.temp/agent-si.md`. It changes nothing else.
 
 ### project: start and update projects from the template
-Uses the latest tag of [`matter172/project-template`](https://github.com/matter172/project-template).
-- `/project:setup [name] [idea]`: asks questions until the idea is clear enough to fill the README, then (after a yes) creates the repo from the latest template, fills the README and its **Template** tag; always asks owner, repo name, visibility and folder (no defaults). Writing the bot's SI is a separate step: `/agent:setup`
-- `/project:update [path]`: compares the project's template tag (or, for a legacy project, its files) with the latest template, writes a change list to `.temp/template-update.md` (add / update / migrate / conflict), and changes nothing until approved; then applies it on a new branch, keeping the project's own content
-- `/project:check`: explores the current local repo (README, rule files, `.temp/` drafts, `.github/`, plugins, git state) and lists the open questions you must answer before work moves on, with a recommended answer each; read-only
-
-## Planned stack
-- **Plugins:** Claude Code plugins (`SKILL.md`); this repo is their marketplace (`.claude-plugin/marketplace.json`)
-- **Scripts:** Python 3.11+, standard library only (`tomllib` reads TOML)
-- **Data (discord):** `gh` CLI for issues, PRs and milestones; Discord webhook for posting
-- **Dev tools:** ruff (lint + format), mypy (typecheck), installed in a git-ignored `.venv/` (`python -m venv .venv`, then `.venv/Scripts/pip install ruff mypy`). No automated tests: skills are checked by hand in a real project
-- **Hosting:** none; installed from this GitHub repo
+Uses the latest tag of [`matter172/project-template`](https://github.com/matter172/project-template): `/project:setup` starts a project from it, `/project:update` brings a project up to it, `/project:check` lists what's still open.
 
 ## Install
 ```
@@ -54,18 +34,25 @@ The marketplace is named `matter172` (Claude Code reserves `agent-skills`). Inst
 ## Layout
 ```
 agent-skills/               the repo
-├─ README.md                this file: pitch, plugins, stack, status
+├─ README.md                this file: name, pitch, plugins, install
+├─ FEATURES.md              features implemented or in progress
+├─ STACK.md                 stack in use
 ├─ AGENTS.md                rules for AI agents (short version of the rule files)
 ├─ CLAUDE.md                loads AGENTS.md for Claude Code
+├─ project.yml              setup choices: template version, release, design tool
+├─ TEMPLATE_VERSION.md      template versioning and changelog
 ├─ ISSUE_TRACKING.md        rules: issues, types, labels, sprints
-├─ COMMIT.md                rules: branches, commits, PRs, versioning, release
+├─ BRANCH.md                rules: branches (single, 2 or 3 branch)
+├─ COMMIT.md                rules: commits, PRs, versioning, release
 ├─ DOCUMENTATION.md         rules: which doc holds what
 ├─ .gitignore               ignores .temp/
+├─ .gitattributes           keeps shell scripts LF
 ├─ .temp/                   drafts of epics, stories, issues (never committed)
 ├─ .claude-plugin/          marketplace.json: lists every plugin
 ├─ .github/                 issue templates, PR template, release
 ├─ release-please-config.json  one release package per plugin (tags `<plugin>-vX.Y.Z`)
 ├─ scripts/labels.sh        creates the label set
+├─ scripts/check-setup.sh   checks setup is complete (run locally)
 └─ plugins/
    ├─ discord/              plugin
    │  ├─ .claude-plugin/plugin.json
@@ -74,12 +61,3 @@ agent-skills/               the repo
    ├─ agent/                skills/setup/: /agent:setup
    └─ project/              skills/setup/, update/, check/: /project:setup, :update, :check
 ```
-
-## Status
-2026-12-19: repo created from the project template (v0.1.0) as `discord-gh-skill`, then widened to `agent-skills` so more plugins can live here. The working discord skill was copied into `plugins/discord/skills/summary/` (`SKILL.md`, `post.py`; `users.json` git-ignored); the original stays in `~/.claude/skills/discord`. First commit pushed; labels, `Sprint 1` (19 to 27 Dec) and epics MARKETPLACE (#1), DISCORD (#2), AGENT (#3), PROJECT (#4) with their stories are on GitHub. Design rules removed: no screens here.
-
-Marketplace and `plugin.json` files added (#7): all three plugins install as `<plugin>@matter172`.`/discord:setup` added (#10). `/discord:summary` is now a plugin command (#11): it reads `.claude/discord.toml` and lists every message in chat for your OK before posting. Sprint 1 is done.
-
-The backlog moved into Sprint 1: #26 done (bugs #40-#42 filed), `/discord:summary edit <message id>` added (#12).
-
-**Next step:** Sprint 1: Codex support (#13), then bugs #40, #41, #42.
