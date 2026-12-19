@@ -1,0 +1,4 @@
+# Copy to .claude/discord.toml (git-ignored) or run /discord:setup.
+# GitHub login -> Discord user ID (Discord: Developer Mode, right-click user, Copy User ID).
+[users]
+your-github-login = "000000000000000000"
