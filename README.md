@@ -25,7 +25,8 @@ Planned features (full list: epic [#2](https://github.com/matter172/agent-skills
 - Colour-coded embeds by kind: issue green, PR blue, milestone amber, question pink
 - `preview` mode: show the payloads without posting
 - Webhook read from the `DISCORD_WEBHOOK_URL` environment variable (required), never printed or committed
-- Later: edit an earlier post instead of reposting; support for other agents (Codex)
+- `edit <message id>`: update an earlier summary instead of reposting
+- Later: support for other agents (Codex)
 
 ### agent: system instructions from a repo
 `/agent:setup [path] [role]` explores a repo or folder (README, rule files, `.github/`, manifests, tree, git state) and writes system instructions for an agent working on it to `.temp/agent-si.md`: source of truth, project shape, state, job, how to work, what to ask first, open questions. It changes nothing else.
@@ -79,4 +80,6 @@ agent-skills/               the repo
 
 Marketplace and `plugin.json` files added (#7): all three plugins install as `<plugin>@matter172`.`/discord:setup` added (#10). `/discord:summary` is now a plugin command (#11): it reads `.claude/discord.toml` and lists every message in chat for your OK before posting. Sprint 1 is done.
 
-**Next step:** try all three plugins in a real project (install as `<plugin>@matter172`) and file feedback as issues; then plan Sprint 2 (starts 28 Dec) from the backlog: #26, #12, #13.
+The backlog moved into Sprint 1: #26 done (bugs #40-#42 filed), `/discord:summary edit <message id>` added (#12).
+
+**Next step:** Sprint 1: Codex support (#13), then bugs #40, #41, #42.
