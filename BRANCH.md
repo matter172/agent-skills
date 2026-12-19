@@ -6,15 +6,12 @@
 - release-please tags each plugin's release `<plugin>-vX.Y.Z` on `main`. No `develop` or `hotfix/*`.
 
 ## Pick a flow
-Start simple; change when the audience changes.
+Start with single branch; move up when going live needs a gate. Set it as `release.branches` in `project.yml`.
 
-| Flow | Branches | Goes live | For |
+| Release | Branches | Goes live | For |
 |---|---|---|---|
-| GitHub Flow | `main` | Each release tag | Myself, or a client with one live site/app |
-| Environment branches | `main` → `staging` → `production` | `staging`, then `production`, fast-forward to the tag | A client with sign-off, or my company (dev / UAT / prod) |
-| Production branch | `main` → `production` | `production` moves to a tag when ready | Public app store (review decides go-live) |
-| Release branches | `main` + `X.Y-stable` | Fixes cherry-picked from `main`, patch-tagged on the branch | Public installed software with users on old versions; only once others depend on one |
+| Single branch | `main` | Each release tag | Myself, or a client with one live site/app. The default. |
+| 2 branch | `main` → `production` | `production` moves to a tag when ready | Going live is decided elsewhere (app store review) |
+| 3 branch | `main` → `staging` → `production` | `staging`, then `production`, fast-forward to the tag | A client signs off on staging first, or dev / UAT / prod |
 
-The last three are GitLab Flow variants and can be combined.
-
-**This project:** GitHub Flow (`main` only; each plugin release is a tag).
+Single branch is GitHub Flow; 2 and 3 branch are GitLab Flow.
