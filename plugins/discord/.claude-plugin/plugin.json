@@ -1,7 +1,7 @@
 {
   "name": "discord",
   "description": "Post GitHub issues, PRs and milestones to Discord with one grouped ping per person.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "matter172"
   },
