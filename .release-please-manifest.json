@@ -1,5 +1,5 @@
 {
   "plugins/discord": "1.1.0",
   "plugins/agent": "1.0.0",
-  "plugins/project": "1.0.1"
+  "plugins/project": "1.1.0"
 }

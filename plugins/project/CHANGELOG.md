@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.0](https://github.com/matter172/agent-skills/compare/project-v1.0.1...project-v1.1.0) (2026-12-19)
+
+
+### Features
+
+* **project:** add /project:summary for open epics per sprint ([#58](https://github.com/matter172/agent-skills/issues/58)) ([b533320](https://github.com/matter172/agent-skills/commit/b53332063e92326543d911b57a3c6e4da15f8fa3))
+
+
+### Bug Fixes
+
+* **project:** use the template version in project.yml ([#55](https://github.com/matter172/agent-skills/issues/55)) ([5ad4686](https://github.com/matter172/agent-skills/commit/5ad46866ae7c38855c933fc49f2a4ea8be62fbea))
+
 ## [1.0.1](https://github.com/matter172/agent-skills/compare/project-v1.0.0...project-v1.0.1) (2026-12-19)
 
 
