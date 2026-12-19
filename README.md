@@ -26,7 +26,7 @@ Planned features (full list: epic [#2](https://github.com/matter172/agent-skills
 - `preview` mode: show the payloads without posting
 - Webhook read from the `DISCORD_WEBHOOK_URL` environment variable (required), never printed or committed
 - `edit <message id>`: update an earlier summary instead of reposting
-- Later: support for other agents (Codex)
+- Works in Codex too: `$discord-setup`, `$discord-summary` (see Install)
 
 ### agent: system instructions from a repo
 `/agent:setup [path] [role]` explores a repo or folder (README, rule files, `.github/`, manifests, tree, git state) and writes system instructions for an agent working on it to `.temp/agent-si.md`: source of truth, project shape, state, job, how to work, what to ask first, open questions. It changes nothing else.
@@ -51,6 +51,15 @@ Uses the latest tag of [`matter172/project-template`](https://github.com/matter1
 ```
 The marketplace is named `matter172` (Claude Code reserves `agent-skills`). Install each plugin you want: `discord`, `agent`, `project`.
 
+### Codex
+Codex has no install from this marketplace, so copy the skills into its user skills folder (`~/.agents/skills`):
+```
+git clone https://github.com/matter172/agent-skills
+cd agent-skills
+python scripts/codex_install.py discord
+```
+Then start a new Codex session and run `$discord-setup` once per project, then `$discord-summary <url>`. To update: `git pull`, then run the script again. The skills and rules are the same as in Claude Code; only the names change (`/discord:summary` → `$discord-summary`).
+
 ## Layout
 ```
 agent-skills/               the repo
@@ -66,6 +75,7 @@ agent-skills/               the repo
 ├─ .github/                 issue templates, PR template, release
 ├─ release-please-config.json  one release package per plugin (tags `<plugin>-vX.Y.Z`)
 ├─ scripts/labels.sh        creates the label set
+├─ scripts/codex_install.py copies a plugin's skills into Codex (~/.agents/skills)
 └─ plugins/
    ├─ discord/              plugin
    │  ├─ .claude-plugin/plugin.json
@@ -80,6 +90,6 @@ agent-skills/               the repo
 
 Marketplace and `plugin.json` files added (#7): all three plugins install as `<plugin>@matter172`.`/discord:setup` added (#10). `/discord:summary` is now a plugin command (#11): it reads `.claude/discord.toml` and lists every message in chat for your OK before posting. Sprint 1 is done.
 
-The backlog moved into Sprint 1: #26 done (bugs #40-#42 filed), `/discord:summary edit <message id>` added (#12).
+The backlog moved into Sprint 1: #26 done (bugs #40-#42 filed), `/discord:summary edit <message id>` added (#12); the discord skills install into Codex with `scripts/codex_install.py` (#13).
 
-**Next step:** Sprint 1: Codex support (#13), then bugs #40, #41, #42.
+**Next step:** Sprint 1: bugs #40, #41, #42.
