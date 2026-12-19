@@ -1,7 +1,7 @@
 {
   "name": "project",
   "description": "Start, update and check projects from the project template.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "matter172"
   },
