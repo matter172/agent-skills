@@ -18,7 +18,7 @@
 ### discord: GitHub issues and PRs to Discord
 For a small team that tracks work on GitHub but talks on Discord. Replaces pasting issue links and chasing people for answers by hand. `/discord:summary <url>` posts one summary of an issue, PR or milestone, then pings each person once with only the questions they still need to answer.
 
-Planned features (full list: the repo's epics on GitHub, to be created):
+Planned features (full list: epic [#2](https://github.com/matter172/agent-skills/issues/2)):
 - `/discord:setup`: required once per project; writes `.claude/discord.toml` (GitHub login → Discord user ID) and adds it to the project's root `.gitignore`; writes a committed sample `.claude/discord.example.toml` for teammates to copy; checks that `DISCORD_WEBHOOK_URL` is set
 - `/discord:summary <issue, PR or milestone URL> [note]`: one summary embed, no ping; refuses to run until setup is done
 - Unanswered questions from the body and comments, grouped per person, one ping each
@@ -68,7 +68,7 @@ agent-skills/               the repo
    ├─ discord/              skill copied in (skills/summary/); plugin files still planned
    │  ├─ .claude-plugin/plugin.json
    │  ├─ skills/setup/      SKILL.md: /discord:setup
-   │  └─ skills/summary/    SKILL.md and summary.py: /discord:summary
+   │  └─ skills/summary/    SKILL.md and post.py: /discord:summary
    ├─ agent/                skills/setup/: /agent:setup (plugin.json still planned)
    └─ project/              skills/setup/, update/, check/: /project:setup, :update, :check (plugin.json still planned)
 ```
