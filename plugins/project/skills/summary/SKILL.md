@@ -11,7 +11,7 @@ description: Summarize the open epics and their open sub-issues (stories, bugs, 
 
 1. **Get the repo:** `gh repo view --json nameWithOwner`.
 2. **Get open issues:** `gh issue list --state open --limit 200 --json number,title,url,issueType,labels,milestone`, plus each open epic's sub-issues (GraphQL `subIssues`; epic = label `epic`).
-3. **Group:** by milestone (sprint), in milestone order, with its dates from the milestone description or due date; issues with no milestone last under "No sprint". Within a sprint, by parent epic; issues with no epic under "No epic". List only open issues; skip epics with nothing open in that sprint.
+3. **Group:** by milestone (sprint), in milestone order, with its dates from the milestone description or due date; issues with no milestone last under "No sprint". Within a sprint, by parent epic; issues with no epic under "No epic". List only open issues; epics are headings, never items (they have no sprint); skip epics with nothing open in that sprint.
 4. **Type:** from the issue type or label: `story`, `bug`, `task` (chore).
 5. **Reply in chat** in this layout, every sprint, epic and issue a Markdown link, no buttons, no done items:
    ```
