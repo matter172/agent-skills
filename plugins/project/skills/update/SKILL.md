@@ -7,7 +7,7 @@ description: Bring an existing project up to the latest project template (matter
 
 `/project:update [path]` moves the project (default: current folder) onto the **latest** template tag, keeping the project's own content. Nothing changes until the user approves the list.
 
-Template: `matter172/project-template`. Latest = highest `vX.Y.Z` tag from `git ls-remote --tags --sort=-v:refname https://github.com/matter172/project-template.git`.
+Template: `matter172/project-template`. Latest = highest `vX.Y.Z` tag from `git ls-remote --tags --refs --sort=-v:refname https://github.com/matter172/project-template.git`.
 
 ## Steps
 
