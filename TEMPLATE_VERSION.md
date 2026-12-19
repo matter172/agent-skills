@@ -20,6 +20,9 @@ git diff <project's version> <latest tag> -- . ':!README.md' ':!project.yml'   #
 ```
 
 ## Changelog
+#### v0.7.0 (2026-12-19)
+- `.github/workflows/close-epics.yml`: when an issue closes, its parent epic closes too once all the epic's sub-issues are closed. GitHub doesn't do this itself.
+
 #### v0.6.1 (2026-12-19)
 - `check-setup.sh` flags only the template's own placeholders, so a project's own `<...>` text (a `<plugin>` example) no longer fails it. It runs without CI or a release workflow; `SETUP.md` says to run it locally.
 
