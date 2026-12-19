@@ -1,8 +1,6 @@
-# Commits, branches, PRs and releases
+# Commits, PRs and releases
 
-## Branches
-- Never push to `main`.
-- One branch per open issue: `type/N-short-name` (`feat/12-log-a-set`).
+Branches: see [BRANCH.md](BRANCH.md).
 
 ## Commits
 - Conventional Commits: `type(scope): summary`.

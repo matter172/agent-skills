@@ -2,15 +2,17 @@
 
 For any AI agent working in this repo (Claude Code, Codex, Cursor, Copilot...).
 These rules win over any skill, plugin or default habit.
-Full rules are in the repo root: `ISSUE_TRACKING.md`, `COMMIT.md`, `DOCUMENTATION.md`.
+Full rules are in the repo root: `ISSUE_TRACKING.md`, `BRANCH.md`, `COMMIT.md`, `DOCUMENTATION.md`.
 
 ## Before you start
+- Never edit `TEMPLATE_VERSION.md` except when bringing in a template update.
 - Work only on an open GitHub issue. No issue, no code: draft one in `.temp/` and ask.
 - Read the issue's Acceptance criteria checklist. That is the scope; nothing more.
 - Write the smallest change that meets them.
 
 ## Branches and commits
 - Never push to `main`. One branch per issue: `type/N-short-name` (`feat/12-log-a-set`).
+- The project's flow is in `BRANCH.md`. Work lands only in `main`. Merged branches are deleted.
 - Conventional Commits: `type(scope): summary`, with `Refs #N` in the body.
 - Atomic commits: one working change each.
 - `fix:` = patch, `feat:` = minor, `feat!:` / `BREAKING CHANGE:` = major. Pick the type honestly; it sets the version.

@@ -6,8 +6,6 @@
 
 **Type:** portfolio (own tools, Claude Code plugins). Client and first user: me.
 
-**Template:** v0.2.2
-
 ## Plugins
 | Plugin | Commands | Status |
 |---|---|---|
@@ -57,8 +55,10 @@ agent-skills/               the repo
 ├─ README.md                this file: pitch, plugins, stack, status
 ├─ AGENTS.md                rules for AI agents (short version of the rule files)
 ├─ CLAUDE.md                loads AGENTS.md for Claude Code
+├─ TEMPLATE_VERSION.md      template version, versioning, changelog
 ├─ ISSUE_TRACKING.md        rules: issues, types, labels, sprints
-├─ COMMIT.md                rules: branches, commits, PRs, versioning, release
+├─ BRANCH.md                rules: branch flow (GitHub Flow)
+├─ COMMIT.md                rules: commits, PRs, versioning, release
 ├─ DOCUMENTATION.md         rules: which doc holds what
 ├─ .gitignore               ignores .temp/
 ├─ .temp/                   drafts of epics, stories, issues (never committed)
