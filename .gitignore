@@ -1,8 +1,12 @@
 # Local drafts of epics, stories and issues (never committed)
 .temp/
 
-# Real GitHub -> Discord ID mapping (replaced by .claude/discord.toml via /discord:setup)
+# Real GitHub -> Discord ID mapping (/discord:setup); users.json is the old pre-plugin copy
+.claude/discord.toml
 plugins/discord/skills/summary/users.json
 
 # Python cache
 __pycache__/
+
+# Local Python tools (ruff, mypy)
+.venv/

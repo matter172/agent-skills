@@ -11,7 +11,7 @@
 ## Plugins
 | Plugin | Commands | Status |
 |---|---|---|
-| `discord` | `/discord:setup`, `/discord:summary` | Installable; `/discord:setup` ready, `/discord:summary` in progress (#11) |
+| `discord` | `/discord:setup`, `/discord:summary` | Installable |
 | `agent` | `/agent:setup` | Installable |
 | `project` | `/project:setup`, `/project:update`, `/project:check` | Installable |
 
@@ -40,7 +40,7 @@ Uses the latest tag of [`matter172/project-template`](https://github.com/matter1
 - **Plugins:** Claude Code plugins (`SKILL.md`); this repo is their marketplace (`.claude-plugin/marketplace.json`)
 - **Scripts:** Python 3.11+, standard library only (`tomllib` reads TOML)
 - **Data (discord):** `gh` CLI for issues, PRs and milestones; Discord webhook for posting
-- **Dev tools:** ruff (lint + format), mypy (typecheck). No automated tests: skills are checked by hand in a real project
+- **Dev tools:** ruff (lint + format), mypy (typecheck), installed in a git-ignored `.venv/` (`python -m venv .venv`, then `.venv/Scripts/pip install ruff mypy`). No automated tests: skills are checked by hand in a real project
 - **Hosting:** none; installed from this GitHub repo
 
 ## Install
@@ -66,7 +66,7 @@ agent-skills/               the repo
 ├─ release-please-config.json  one release package per plugin (tags `<plugin>-vX.Y.Z`)
 ├─ scripts/labels.sh        creates the label set
 └─ plugins/
-   ├─ discord/              plugin; summary skill still pre-plugin (#11)
+   ├─ discord/              plugin
    │  ├─ .claude-plugin/plugin.json
    │  ├─ skills/setup/      SKILL.md: /discord:setup (writes .claude/discord.toml)
    │  └─ skills/summary/    SKILL.md and post.py: /discord:summary
@@ -77,6 +77,6 @@ agent-skills/               the repo
 ## Status
 2026-12-19: repo created from the project template (v0.1.0) as `discord-gh-skill`, then widened to `agent-skills` so more plugins can live here. The working discord skill was copied into `plugins/discord/skills/summary/` (`SKILL.md`, `post.py`; `users.json` git-ignored); the original stays in `~/.claude/skills/discord`. First commit pushed; labels, `Sprint 1` (19 to 27 Dec) and epics MARKETPLACE (#1), DISCORD (#2), AGENT (#3), PROJECT (#4) with their stories are on GitHub. Design rules removed: no screens here.
 
-Marketplace and `plugin.json` files added (#7): all three plugins install as `<plugin>@matter172`.`/discord:setup` added (#10).
+Marketplace and `plugin.json` files added (#7): all three plugins install as `<plugin>@matter172`.`/discord:setup` added (#10). `/discord:summary` is now a plugin command (#11): it reads `.claude/discord.toml` and lists every message in chat for your OK before posting. Sprint 1 is done.
 
-**Next step:** Sprint 1: `/discord:summary` as a plugin command (#11).
+**Next step:** try all three plugins in a real project (install as `<plugin>@matter172`) and file feedback as issues; then plan Sprint 2 (starts 28 Dec) from the backlog: #26, #12, #13.
