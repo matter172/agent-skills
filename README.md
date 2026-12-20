@@ -16,7 +16,7 @@ Features: [FEATURES.md](FEATURES.md). Stack: [STACK.md](STACK.md).
 | `project` | `/project:setup`, `/project:update`, `/project:check`, `/project:summary` | Installable |
 
 ### discord: GitHub issues and PRs to Discord
-For a small team that tracks work on GitHub but talks on Discord. Replaces pasting issue links and chasing people for answers by hand. `/discord:summary <url>` posts one summary of an issue, PR or milestone, then pings each person once with only the questions they still need to answer. Run `/discord:setup` once per project first.
+For a small team that tracks work on GitHub but talks on Discord. Replaces pasting issue links and chasing people for answers by hand. `/discord:summary <url>` posts one summary of an issue, PR or milestone, then pings each person once with only the questions they still need to answer. Run `/discord:setup` once per project first. The webhook comes from the bot vault secret `DISCORD_WEBHOOK_URL` or, as a fallback, a `DISCORD_WEBHOOK_URL=` line in the repo's git-ignored `.env`; never from your user environment.
 
 ### agent: system instructions from a repo
 `/agent:setup [path] [role]` explores a repo or folder and writes system instructions for an agent working on it to `.temp/agent-si.md`. It changes nothing else.

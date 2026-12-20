@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up a project for /discord:summary once - map GitHub logins to Discord user IDs in .claude/discord.toml (git-ignored), from comma-separated github:discord pairs or by asking, write a committed sample, and check the webhook variable. Use when the user runs /discord:setup [pairs] [add], or asks to set up or change who gets pinged on Discord.
+description: Set up a project for /discord:summary once - map GitHub logins to Discord user IDs in .claude/discord.toml (git-ignored), from comma-separated github:discord pairs or by asking, write a committed sample, and check the webhook is in the bot vault or the repo .env. Use when the user runs /discord:setup [pairs] [add], or asks to set up or change who gets pinged on Discord.
 ---
 
 # /discord:setup
@@ -13,7 +13,7 @@ Example: `/discord:setup matter172:123456789012345678, other-login:2345678901234
 
 1. `.claude/discord.toml` holds real Discord IDs: it is always git-ignored and never committed.
 2. `.claude/discord.example.toml` is the committed sample with placeholders only. If it already exists, never overwrite it.
-3. Never print, log or echo the webhook URL, not even part of it. Only check whether `DISCORD_WEBHOOK_URL` is set.
+3. Never print, log, echo or copy the webhook URL or the file holding it, not even part of it, and never ask for it in chat. Only check that it exists. Never use `setx` or a saved user or system environment variable for it.
 4. Never post to Discord here.
 5. People are set per repo. Never copy them in from another repo, an old `users.json` or `~/.claude/skills/discord`.
 6. Never echo Discord IDs back in the reply: logins only.
@@ -39,7 +39,5 @@ Example: `/discord:setup matter172:123456789012345678, other-login:2345678901234
    [users]
    your-github-login = "000000000000000000"
    ```
-7. **Check the webhook variable** without printing it:
-   `python -c "import os,sys; sys.exit(0 if os.environ.get('DISCORD_WEBHOOK_URL') else 1)"`
-   Not set: say so and how to set it (the webhook comes from Discord: channel Settings > Integrations > Webhooks > Copy Webhook URL), for example `setx DISCORD_WEBHOOK_URL "<url>"` on Windows or `export DISCORD_WEBHOOK_URL=...` in the shell profile, then restart the terminal. Never ask the person to paste the URL into chat.
-8. **Reply** in a few lines: who is mapped (login only, no IDs needed), files written or left alone, whether `.gitignore` changed, whether the webhook variable is set, and that `.claude/discord.example.toml` and `.gitignore` should be committed.
+7. **Check the vault has `DISCORD_WEBHOOK_URL`**, without printing it: request the secret by name, delivered as a private file (in OpenMausBot: `request_credential`, label `DISCORD_WEBHOOK_URL`, delivery `file`), and check the file is not empty (`test -s "<vault file>"`). No vault, or it is declined or missing: check the fallback, a `DISCORD_WEBHOOK_URL=` line in `.env` at the project root: `git check-ignore -q .env && grep -q '^DISCORD_WEBHOOK_URL=.' .env` (`.env` not ignored: say so and don't use it). Neither found: ask the person to add `DISCORD_WEBHOOK_URL` to the bot vault, or to the git-ignored `.env` at the repo root (the URL comes from Discord: channel Settings > Integrations > Webhooks > Copy Webhook URL).
+8. **Reply** in a few lines: who is mapped (login only, no IDs needed), files written or left alone, whether `.gitignore` changed, where the webhook was found (vault, `.env`, or not found), and that `.claude/discord.example.toml` and `.gitignore` should be committed.
