@@ -5,7 +5,7 @@ What the plugins do now: only features that are implemented or being implemented
 | Feature | State | Epic |
 |---|---|---|
 | Marketplace `matter172`: each plugin installs on its own as `<plugin>@matter172` | done | [#1](https://github.com/matter172/agent-skills/issues/1) |
-| `/discord:setup`: required once per project; writes `.claude/discord.toml` (GitHub login → Discord user ID) and git-ignores it, writes a committed sample `.claude/discord.example.toml`, checks that `DISCORD_WEBHOOK_URL` is set | done | [#2](https://github.com/matter172/agent-skills/issues/2) |
+| `/discord:setup [github:discord, ...] [add]`: required once per project; takes comma-separated pairs (the repo's full list, or `add` to keep existing) or asks per login; writes `.claude/discord.toml` (GitHub login → Discord user ID) and git-ignores it, writes a committed sample `.claude/discord.example.toml`, checks that `DISCORD_WEBHOOK_URL` is set | done | [#2](https://github.com/matter172/agent-skills/issues/2), [#59](https://github.com/matter172/agent-skills/issues/59) |
 | `/discord:summary <issue, PR or milestone URL> [note]`: one summary embed with no ping, then one message per person per link with their unanswered questions and a single ping; refuses to run until setup is done | done | [#2](https://github.com/matter172/agent-skills/issues/2) |
 | `/discord:summary`: lists every message in chat and posts only after your OK; `preview` stops after the list | done | [#2](https://github.com/matter172/agent-skills/issues/2) |
 | `/discord:summary edit <message id>`: update an earlier summary instead of reposting | done | [#2](https://github.com/matter172/agent-skills/issues/2) |
