@@ -6,7 +6,7 @@ fail=0
 err() { echo "✗ $*"; fail=1; }
 val() { grep -E "^\s*$1:" project.yml | head -1 | sed -E "s/^\s*$1:\s*//; s/\s+#.*$//"; }
 
-# The template's own placeholders. Only these count, so a project's own <...> text (<plugin>) is fine.
+# The template's own placeholders. Only these count, so a project's own <...> text (<name>) is fine.
 # Keep in sync when the template adds or changes a placeholder.
 placeholders='<Project name>
 <New project: follow [SETUP.md](SETUP.md), then delete this line.>
@@ -28,8 +28,9 @@ placeholders='<Project name>
 <single / 2 / 3>
 <single / manifest>
 <simple / node / python...>
-<lunacy / figma>
-<artifact paths>'
+<lunacy / figma / none>
+<artifact paths>
+Replace with your stack'"'"'s'
 files=$(ls README.md TESTING.md project.yml .github/workflows/*.yml 2>/dev/null)
 left=$(grep -nF -- "$placeholders" $files 2>/dev/null)
 [ -n "$left" ] && err "placeholders left:" && echo "$left" | sed 's/^/    /'
@@ -38,7 +39,8 @@ left=$(grep -nF -- "$placeholders" $files 2>/dev/null)
 branches=$(val branches); tags=$(val tags); type=$(val type)
 [[ "$branches" =~ ^(single|2|3)$ ]] || err "release.branches: '$branches' is not single, 2 or 3"
 [[ "$tags" =~ ^(single|manifest)$ ]] || err "release.tags: '$tags' is not single or manifest"
-[ -n "$(val design_tool)" ] || err "design_tool: empty"
+design=$(val design_tool)
+[[ "$design" =~ ^(lunacy|figma|none)$ ]] || err "design_tool: '$design' is not lunacy, figma or none"
 
 if [ "$tags" = single ] && [ -f .github/workflows/release.yml ]; then
   grep -qE "release-type:\s*$type\s*$" .github/workflows/release.yml || err "release.yml release-type doesn't match release.type '$type'"
