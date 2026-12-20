@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/matter172/agent-skills/compare/discord-v1.2.0...discord-v2.0.0) (2026-12-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* **discord:** a webhook saved with setx or in the user or system environment is no longer used. Add it to the bot vault or the repo .env.
+
+### Features
+
+* **discord:** read the webhook from the bot vault or repo .env ([#65](https://github.com/matter172/agent-skills/issues/65)) ([1a32eac](https://github.com/matter172/agent-skills/commit/1a32eac6d6ef3c89e7547800e353651d9cea71de)), closes [#64](https://github.com/matter172/agent-skills/issues/64)
+
 ## [1.2.0](https://github.com/matter172/agent-skills/compare/discord-v1.1.0...discord-v1.2.0) (2026-12-20)
 
 
