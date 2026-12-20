@@ -1,5 +1,10 @@
-# Local drafts of epics, stories and issues (never committed)
+# Local drafts of epics, stories and issues
 .temp/
+
+# Secrets
+.env
+.env.*
+!.env.example
 
 # Real GitHub -> Discord ID mapping (/discord:setup); users.json is the old pre-plugin copy
 .claude/discord.toml

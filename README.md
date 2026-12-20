@@ -35,6 +35,7 @@ The marketplace is named `matter172` (Claude Code reserves `agent-skills`). Inst
 ```
 agent-skills/               the repo
 ├─ README.md                this file: name, pitch, plugins, install
+├─ LICENSE                  MIT
 ├─ FEATURES.md              features implemented or in progress
 ├─ STACK.md                 stack in use
 ├─ AGENTS.md                rules for AI agents (short version of the rule files)
@@ -42,16 +43,17 @@ agent-skills/               the repo
 ├─ project.yml              setup choices: template version, release, design tool
 ├─ TEMPLATE_VERSION.md      template versioning and changelog
 ├─ ISSUE_TRACKING.md        rules: issues, types, labels, sprints
-├─ BRANCH.md                rules: branches (single, 2 or 3 branch)
+├─ BRANCH.md                rules: branches (single, 2 or 3 branch), protection
 ├─ COMMIT.md                rules: commits, PRs, versioning, release
 ├─ DOCUMENTATION.md         rules: which doc holds what
-├─ .gitignore               ignores .temp/
+├─ .gitignore               ignores .temp/, .env, local config
 ├─ .gitattributes           keeps shell scripts LF
 ├─ .temp/                   drafts of epics, stories, issues (never committed)
 ├─ .claude-plugin/          marketplace.json: lists every plugin
-├─ .github/                 issue templates, PR template, release, close epics
+├─ .github/                 issue templates (epic, story, bug, chore), PR template, release, dependabot
 ├─ release-please-config.json  one release package per plugin (tags `<plugin>-vX.Y.Z`)
 ├─ scripts/labels.sh        creates the label set
+├─ scripts/protect-branches.sh  protects main (PR only)
 ├─ scripts/check-setup.sh   checks setup is complete (run locally)
 └─ plugins/
    ├─ discord/              plugin

@@ -15,3 +15,9 @@ Start with single branch; move up when going live needs a gate. Set it as `relea
 | 3 branch | `main` → `staging` → `production` | `staging`, then `production`, fast-forward to the tag | A client signs off on staging first, or dev / UAT / prod |
 
 Single branch is GitHub Flow; 2 and 3 branch are GitLab Flow.
+
+## Protect branches
+Run once: `bash scripts/protect-branches.sh`. It reads the flow from `project.yml`.
+- `main`: changes only by PR, CI must pass (if there is a `ci.yml`), no force push or delete. Admins too, so no direct pushes.
+- `staging` / `production`: created from `main` if missing; no force push or delete, so they only move forward.
+- Needs a public repo, or GitHub Pro for a private one.

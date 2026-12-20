@@ -20,6 +20,23 @@ git diff <project's version> <latest tag> -- . ':!README.md' ':!project.yml'   #
 ```
 
 ## Changelog
+#### v0.9.0 (2026-12-20)
+- `.gitignore` covers what `AGENTS.md` says never to commit: `.env` files, design PNGs in the root, E2E recordings and reports.
+- Issue templates trimmed to the minimum, with `chore` and `design` templates added and blank issues turned off. Epic, story and bug templates add `priority: medium`.
+- PR template checks that `FEATURES.md` and `STACK.md` are updated.
+- `design_tool` can be `none`; `check-setup.sh` now only accepts lunacy, figma or none. It also fails while the sample stack steps in `ci.yml` / `release.yml` are left in.
+- `scripts/protect-branches.sh` protects `main` (PR only, CI required, admins included) and, for 2 and 3 branch, `staging` / `production` (forward only), from `project.yml`. Run at the end of setup.
+- Standalone: no agent plugins needed. `AGENTS.md` drops its Skills section (ponytail, mattpocock/skills) and `SETUP.md` its plugin install step; the rules work with any agent as they are.
+- `close-epics.yml` removed: epics are closed and reopened by hand.
+- `effort: low` / `medium` / `high` labels on stories, an estimate like priority. The story template adds `effort: medium`.
+- Client feedback issue template and `feedback` label, kept only if the project has a client giving feedback (`SETUP.md` asks; `labels.sh` skips the label otherwise).
+- `SETUP.md` has a licence step (no `LICENSE` means all rights reserved).
+- `.github/dependabot.yml` opens a PR weekly when an action in the workflows has a new version.
+- `BRANCH.md` says how to go live in 2 and 3 branch: push the release tag to `staging` / `production` by hand, fast-forward only.
+
+#### v0.8.0 (2026-12-20)
+- `FEATURES.md` is a checklist instead of a table (`- [ ]` in progress, `- [x]` done), with a choice of layouts: by major version (minor version on each line), by custom heading, by component, or flat. `SETUP.md` has the project pick one.
+
 #### v0.7.0 (2026-12-19)
 - `.github/workflows/close-epics.yml`: when an issue closes, its parent epic closes too once all the epic's sub-issues are closed. GitHub doesn't do this itself.
 
