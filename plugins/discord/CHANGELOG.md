@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/matter172/agent-skills/compare/discord-v1.1.0...discord-v1.2.0) (2026-12-20)
+
+
+### Features
+
+* **discord:** take github:discord pairs in /discord:setup ([#60](https://github.com/matter172/agent-skills/issues/60)) ([18b6e96](https://github.com/matter172/agent-skills/commit/18b6e969be5a355136da7277d710ae9b735a7d59)), closes [#59](https://github.com/matter172/agent-skills/issues/59)
+
 ## [1.1.0](https://github.com/matter172/agent-skills/compare/discord-v1.0.0...discord-v1.1.0) (2026-12-19)
 
 
